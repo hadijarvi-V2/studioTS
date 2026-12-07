@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Tools — Studio Tassawur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+  .tool-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 1.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+  }
+  .tool-tab {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-ash);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.15rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tool-tab:hover {
+    color: var(--text-ivory);
+    border-color: var(--border-strong);
+  }
+  .tool-tab.active {
+    background: var(--accent-crimson);
+    border-color: var(--accent-crimson-bright);
+    color: var(--text-ivory);
+  }
+  .tool-panel { display: none; }
+  .tool-panel.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .sim-grid { grid-template-columns: 1fr; } }
+  .viewfinder {
+    background: #070707;
+    border: 1px solid var(--border-strong);
+    padding: 1rem;
+  }
+  .vf-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #050505;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+  .vf-screen canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .vf-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-ivory);
+    padding-top: 0.85rem;
+  }
+  .ev-meter {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-ash);
+  }
+  .ev-pill {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-ochre);
+  }
+  .control-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .control-group {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+  }
+  .control-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    margin-bottom: 0.5rem;
+  }
+  .control-val { color: var(--accent-ochre); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-ochre);
+    cursor: pointer;
+    background: transparent;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .mini-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-ash);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.4rem 0.65rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mini-btn:hover,
+  .mini-btn.active {
+    border-color: var(--accent-ochre);
+    color: var(--text-ivory);
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 860px) { .guide-grid { grid-template-columns: 1fr; } }
+  .sunny-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+  }
+  .detail-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ochre);
+    letter-spacing: 0.14em;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STUDIO TASSAWUR</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle Menu">MENU [+]</button>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="">Home</a></li>
+<li><a href="../wallpapers/index.html" class="">Wallpapers</a></li>
+<li><a href="../photowalk/index.html" class="">Photowalk</a></li>
+<li><a href="../tools/index.html" class="active">Tools</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+  <section class="reveal">
+    <span class="eyebrow">STUDIO UTILITIES // INTERACTIVE LAB</span>
+    <h1>Photography Tools</h1>
+    <p class="lead">
+      Practical browser-based instruments for testing exposure reciprocity, framing geometry, and field lighting conditions.
+    </p>
+
+    <div class="tool-tabs" role="tablist">
+      <button type="button" class="tool-tab active" data-tab="simulator">01. Camera Simulator</button>
+      <button type="button" class="tool-tab" data-tab="composition">02. Composition Guides</button>
+      <button type="button" class="tool-tab" data-tab="exposure">03. Exposure &amp; Sunny 16 Guide</button>
+    </div>
+
+    <div id="tab-simulator" class="tool-panel active">
+      <div class="sim-grid">
+        <div class="viewfinder">
+          <div class="vf-screen">
+            <canvas id="simCanvas"></canvas>
+          </div>
+          <div class="vf-hud">
+            <span id="hudAperture">f/2.8</span>
+            <span id="hudShutter">1/250s</span>
+            <span id="hudIso">ISO 400</span>
+            <span id="hudScene">EV 12 — Overcast Street</span>
+          </div>
+          <div class="ev-meter">
+            <span>METER BALANCE:</span>
+            <span id="evReadout" class="ev-pill">0.0 EV (BALANCED)</span>
+            <span id="blurReadout" style="margin-left: auto;">DOF: SHALLOW · MOTION: FROZEN</span>
+          </div>
+        </div>
+
+        <div class="card control-stack">
+          <div>
+            <span class="eyebrow">EXPOSURE TRIANGLE</span>
+            <h3>Manual Controls</h3>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>LIGHTING CONDITION</span>
+              <span id="sceneEvLabel" class="control-val">EV 12</span>
+            </div>
+            <div class="preset-row" id="scenePresets">
+              <button type="button" class="mini-btn" data-ev="15" data-name="Bright Sun">Bright Sun (EV 15)</button>
+              <button type="button" class="mini-btn active" data-ev="12" data-name="Overcast Street">Overcast (EV 12)</button>
+              <button type="button" class="mini-btn" data-ev="8" data-name="Blue Hour">Blue Hour (EV 8)</button>
+              <button type="button" class="mini-btn" data-ev="5" data-name="Night Neon">Night Street (EV 5)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>APERTURE (DEPTH OF FIELD)</span>
+              <span id="apVal" class="control-val">f/2.8</span>
+            </div>
+            <input type="range" id="apSlider" min="0" max="8" step="1" value="2" />
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); margin-top:0.25rem;">
+              <span>f/1.4 (Bokeh)</span>
+              <span>f/22 (Deep)</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>SHUTTER SPEED (MOTION)</span>
+              <span id="shVal" class="control-val">1/250s</span>
+            </div>
+            <input type="range" id="shSlider" min="0" max="10" step="1" value="6" />
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); margin-top:0.25rem;">
+              <span>1/4s (Motion Trail)</span>
+              <span>1/4000s (Freeze)</span>
+            </div>
+          </div>
+
+          <div class="control-group" style="border-bottom:none; padding-bottom:0;">
+            <div class="control-header">
+              <span>ISO SENSITIVITY (GRAIN)</span>
+              <span id="isoVal" class="control-val">ISO 400</span>
+            </div>
+            <input type="range" id="isoSlider" min="0" max="6" step="1" value="2" />
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); margin-top:0.25rem;">
+              <span>ISO 100 (Clean)</span>
+              <span>ISO 6400 (Grain)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-composition" class="tool-panel">
+      <div class="sim-grid">
+        <div class="viewfinder">
+          <div class="vf-screen">
+            <canvas id="compCanvas"></canvas>
+          </div>
+          <div class="vf-hud">
+            <span id="compOverlayName">GRID: RULE OF THIRDS</span>
+            <span id="compFlipState">ORIENTATION: STANDARD</span>
+          </div>
+        </div>
+
+        <div class="card control-stack">
+          <div>
+            <span class="eyebrow">FRAMING GEOMETRY</span>
+            <h3>Composition Overlay Lab</h3>
+            <p style="font-size: 0.88rem; color: var(--text-ash);">
+              Test classic compositional armatures over a study frame—or load your own photograph locally in the browser to inspect balance.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><span>OVERLAY ARMATURE</span></div>
+            <div class="preset-row" id="compModes">
+              <button type="button" class="mini-btn active" data-mode="thirds">Rule of Thirds</button>
+              <button type="button" class="mini-btn" data-mode="golden">Golden Ratio (Phi)</button>
+              <button type="button" class="mini-btn" data-mode="spiral">Fibonacci Spiral</button>
+              <button type="button" class="mini-btn" data-mode="diagonal">Baroque Diagonals</button>
+              <button type="button" class="mini-btn" data-mode="center">Center &amp; Symmetry</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><span>TRANSFORM &amp; HALFTONE</span></div>
+            <div class="preset-row">
+              <button type="button" id="flipHBtn" class="mini-btn">Flip Horizontal</button>
+              <button type="button" id="flipVBtn" class="mini-btn">Flip Vertical</button>
+              <button type="button" id="compHalftoneBtn" class="mini-btn">Toggle Halftone Screen</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="border-bottom:none; padding-bottom:0;">
+            <div class="control-header"><span>TEST YOUR OWN PHOTO (LOCAL ONLY)</span></div>
+            <input type="file" id="compUpload" accept="image/*" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-ash); width:100%;" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-exposure" class="tool-panel">
+      <div class="card">
+        <span class="eyebrow">FIELD REFERENCE // RECIPROCITY CALCULATOR</span>
+        <h2>Interactive Sunny 16 &amp; Metering Guide</h2>
+        <p style="font-size: 0.92rem; color: var(--text-ash); max-width: 68ch;">
+          Select ambient weather and your loaded film/sensor ISO to compute exact shutter-aperture pairs when shooting meterless cameras.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1.25rem; align-items:center;">
+          <div>
+            <span class="detail-label">1. AMBIENT LIGHT</span>
+            <div class="sunny-bar" id="sunnyLightBtns" style="margin:0.4rem 0 0;">
+              <button type="button" class="mini-btn" data-f="22">Snow / Sand (f/22)</button>
+              <button type="button" class="mini-btn active" data-f="16">Direct Sun (f/16)</button>
+              <button type="button" class="mini-btn" data-f="11">Slight Overcast (f/11)</button>
+              <button type="button" class="mini-btn" data-f="8">Heavy Overcast (f/8)</button>
+              <button type="button" class="mini-btn" data-f="5.6">Open Shade / Sunset (f/5.6)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="detail-label">2. FILM / SENSOR ISO</span>
+            <div class="sunny-bar" id="sunnyIsoBtns" style="margin:0.4rem 0 0;">
+              <button type="button" class="mini-btn" data-iso="100">ISO 100</button>
+              <button type="button" class="mini-btn" data-iso="200">ISO 200</button>
+              <button type="button" class="mini-btn active" data-iso="400">ISO 400</button>
+              <button type="button" class="mini-btn" data-iso="800">ISO 800</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="reciprocityResult" style="margin-top: 1.5rem; padding: 1.15rem; background: #0D0D0D; border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.85rem;"></div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="card">
+          <span class="eyebrow">PRINCIPLE 01</span>
+          <h3>Aperture &amp; Plane of Focus</h3>
+          <p style="font-size: 0.9rem; color: var(--text-ash);">
+            Wide apertures (f/1.4–f/2.8) isolate subjects against soft bokeh. Stopping down to f/8–f/11 maximizes edge-to-edge sharpness for architecture and street scenes.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">PRINCIPLE 02</span>
+          <h3>Shutter Speed &amp; Kinetic Blur</h3>
+          <p style="font-size: 0.9rem; color: var(--text-ash);">
+            Use 1/500s or faster to freeze footsteps and rain. Drop to 1/15s–1/4s with steady hands or a tripod to turn passing traffic into directional streaks.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">PRINCIPLE 03</span>
+          <h3>Expose for Highlights</h3>
+          <p style="font-size: 0.9rem; color: var(--text-ash);">
+            Digital sensors clip highlights permanently, while negative film tolerates overexposure gracefully. Meter for mid-tones or bright edges to preserve shadow texture.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 STUDIO TASSAWUR</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../wallpapers/index.html">Wallpapers</a>
+        <a href="../photowalk/index.html">Photowalk RSVP</a>
+        <a href="../tools/index.html">Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll(".tool-tab");
+  const panels = document.querySelectorAll(".tool-panel");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
+      if (tab.dataset.tab === "composition") drawComposition();
+    });
+  });
+
+  const simCanvas = document.getElementById("simCanvas");
+  const sCtx = simCanvas.getContext("2d");
+
+  const apertures = [1.4, 2.0, 2.8, 4.0, 5.6, 8.0, 11, 16, 22];
+  const shutters = [
+    { label: "1/4s", sec: 0.25 },
+    { label: "1/8s", sec: 0.125 },
+    { label: "1/15s", sec: 1 / 15 },
+    { label: "1/30s", sec: 1 / 30 },
+    { label: "1/60s", sec: 1 / 60 },
+    { label: "1/125s", sec: 1 / 125 },
+    { label: "1/250s", sec: 1 / 250 },
+    { label: "1/500s", sec: 1 / 500 },
+    { label: "1/1000s", sec: 1 / 1000 },
+    { label: "1/2000s", sec: 1 / 2000 },
+    { label: "1/4000s", sec: 1 / 4000 }
+  ];
+  const isos = [100, 200, 400, 800, 1600, 3200, 6400];
+
+  let sceneEV = 12;
+  let sceneName = "Overcast Street";
+
+  const apSlider = document.getElementById("apSlider");
+  const shSlider = document.getElementById("shSlider");
+  const isoSlider = document.getElementById("isoSlider");
+
+  document.querySelectorAll("#scenePresets button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#scenePresets button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      sceneEV = Number(btn.dataset.ev);
+      sceneName = btn.dataset.name;
+      document.getElementById("sceneEvLabel").textContent = `EV ${sceneEV}`;
+    });
+  });
+
+  function resizeSim() {
+    const rect = simCanvas.parentElement.getBoundingClientRect();
+    if (!rect.width) return;
+    simCanvas.width = rect.width;
+    simCanvas.height = rect.height;
+  }
+  window.addEventListener("resize", resizeSim);
+  resizeSim();
+
+  let walkerX = 0.2;
+  function renderSim() {
+    if (simCanvas.width === 0) resizeSim();
+    const w = simCanvas.width;
+    const h = simCanvas.height;
+
+    const N = apertures[Number(apSlider.value)];
+    const S = shutters[Number(shSlider.value)];
+    const ISO = isos[Number(isoSlider.value)];
+
+    document.getElementById("apVal").textContent = `f/${N}`;
+    document.getElementById("shVal").textContent = S.label;
+    document.getElementById("isoVal").textContent = `ISO ${ISO}`;
+    document.getElementById("hudAperture").textContent = `f/${N}`;
+    document.getElementById("hudShutter").textContent = S.label;
+    document.getElementById("hudIso").textContent = `ISO ${ISO}`;
+    document.getElementById("hudScene").textContent = `EV ${sceneEV} — ${sceneName}`;
+
+    const camEV100 = Math.log2((N * N) / S.sec);
+    const effectiveEV = camEV100 - Math.log2(ISO / 100);
+    const evDiff = sceneEV - effectiveEV;
+
+    const evText =
+      Math.abs(evDiff) < 0.35
+        ? "0.0 EV (BALANCED)"
+        : evDiff > 0
+        ? `+${evDiff.toFixed(1)} EV (OVEREXPOSED)`
+        : `${evDiff.toFixed(1)} EV (UNDEREXPOSED)`;
+    document.getElementById("evReadout").textContent = evText;
+
+    const dofLabel = N <= 2.8 ? "SHALLOW BOKEH" : N <= 8 ? "MODERATE DOF" : "DEEP SHARP";
+    const motionLabel = S.sec >= 1 / 30 ? "MOTION STREAK" : S.sec >= 1 / 125 ? "SLIGHT BLUR" : "FROZEN";
+    document.getElementById("blurReadout").textContent = `DOF: ${dofLabel} · MOTION: ${motionLabel}`;
+
+    const brightness = Math.min(2.6, Math.max(0.12, Math.pow(2, evDiff * 0.65)));
+    const bgBlur = Math.max(0, (8 - N) * 1.4);
+
+    sCtx.save();
+    sCtx.fillStyle = "#080808";
+    sCtx.fillRect(0, 0, w, h);
+
+    sCtx.filter = `blur(${bgBlur.toFixed(1)}px) brightness(${brightness.toFixed(2)})`;
+    sCtx.fillStyle = "#161616";
+    sCtx.fillRect(w * 0.08, h * 0.22, w * 0.2, h * 0.62);
+    sCtx.fillRect(w * 0.34, h * 0.14, w * 0.26, h * 0.7);
+    sCtx.fillRect(w * 0.68, h * 0.28, w * 0.24, h * 0.56);
+
+    const lampRadius = 6 + bgBlur * 1.3;
+    sCtx.fillStyle = "rgba(169, 121, 27, 0.75)";
+    [
+      [0.22, 0.36],
+      [0.48, 0.28],
+      [0.78, 0.38],
+      [0.86, 0.44]
+    ].forEach(([lx, ly]) => {
+      sCtx.beginPath();
+      sCtx.arc(w * lx, h * ly, lampRadius, 0, Math.PI * 2);
+      sCtx.fill();
+    });
+
+    sCtx.fillStyle = "#121212";
+    sCtx.fillRect(0, h * 0.82, w, h * 0.18);
+
+    sCtx.filter = `brightness(${brightness.toFixed(2)})`;
+    sCtx.fillStyle = "#262626";
+    sCtx.fillRect(w * 0.16, h * 0.1, w * 0.06, h * 0.76);
+    sCtx.strokeStyle = "#A9791B";
+    sCtx.lineWidth = 1;
+    sCtx.strokeRect(w * 0.16, h * 0.1, w * 0.06, h * 0.76);
+
+    walkerX += 0.0028;
+    if (walkerX > 0.88) walkerX = 0.15;
+
+    const trailSteps = S.sec >= 0.25 ? 10 : S.sec >= 0.125 ? 6 : S.sec >= 1 / 30 ? 4 : 1;
+    for (let t = trailSteps - 1; t >= 0; t--) {
+      const offset = t * 0.011;
+      const alpha = t === 0 ? 0.95 : 0.16 / t;
+      sCtx.fillStyle = t === 0 ? `rgba(234, 232, 227, ${alpha})` : `rgba(176, 176, 176, ${alpha})`;
+      const sx = w * (walkerX - offset);
+      const sy = h * 0.62;
+      sCtx.beginPath();
+      sCtx.arc(sx, sy - 16, 7, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.fillRect(sx - 6, sy - 7, 12, 34);
+    }
+
+    sCtx.filter = "none";
+    const grainAlpha = (ISO / 6400) * 0.24;
+    if (grainAlpha > 0.01) {
+      sCtx.fillStyle = `rgba(234, 232, 227, ${grainAlpha.toFixed(3)})`;
+      for (let i = 0; i < 420; i++) {
+        const gx = (Math.sin(i * 12.9898 + walkerX * 90) * 43758.5453) % 1;
+        const gy = (Math.sin(i * 78.233 + walkerX * 45) * 23421.631) % 1;
+        sCtx.fillRect(Math.abs(gx) * w, Math.abs(gy) * h, 1.5, 1.5);
+      }
+    }
+
+    sCtx.strokeStyle = "rgba(234, 232, 227, 0.35)";
+    sCtx.lineWidth = 1;
+    const cx = w * 0.5, cy = h * 0.5;
+    sCtx.strokeRect(cx - 24, cy - 16, 48, 32);
+
+    sCtx.restore();
+    requestAnimationFrame(renderSim);
+  }
+  requestAnimationFrame(renderSim);
+
+  const compCanvas = document.getElementById("compCanvas");
+  const cCtx = compCanvas.getContext("2d");
+  let compMode = "thirds";
+  let flipH = false;
+  let flipV = false;
+  let compHalftone = false;
+  let customImg = null;
+
+  function drawComposition() {
+    const rect = compCanvas.parentElement.getBoundingClientRect();
+    if (!rect.width) return;
+    compCanvas.width = rect.width;
+    compCanvas.height = rect.height;
+    const w = compCanvas.width;
+    const h = compCanvas.height;
+
+    cCtx.fillStyle = "#090909";
+    cCtx.fillRect(0, 0, w, h);
+
+    if (customImg) {
+      const scale = Math.max(w / customImg.width, h / customImg.height);
+      const iw = customImg.width * scale;
+      const ih = customImg.height * scale;
+      cCtx.drawImage(customImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    } else {
+      cCtx.fillStyle = "#161616";
+      cCtx.beginPath();
+      cCtx.moveTo(0, h);
+      cCtx.lineTo(w * 0.382, h * 0.382);
+      cCtx.lineTo(w * 0.72, h);
+      cCtx.closePath();
+      cCtx.fill();
+
+      cCtx.fillStyle = "#700606";
+      cCtx.beginPath();
+      cCtx.arc(w * 0.618, h * 0.382, Math.min(w, h) * 0.09, 0, Math.PI * 2);
+      cCtx.fill();
+
+      cCtx.strokeStyle = "rgba(234,232,227,0.2)";
+      cCtx.beginPath();
+      cCtx.moveTo(0, h * 0.666);
+      cCtx.lineTo(w, h * 0.666);
+      cCtx.stroke();
+    }
+
+    if (compHalftone) {
+      cCtx.fillStyle = "rgba(10,10,10,0.5)";
+      for (let y = 0; y < h; y += 5) {
+        for (let x = 0; x < w; x += 5) {
+          cCtx.fillRect(x, y, 2, 2);
+        }
+      }
+    }
+
+    cCtx.save();
+    cCtx.translate(flipH ? w : 0, flipV ? h : 0);
+    cCtx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+
+    cCtx.strokeStyle = "#A9791B";
+    cCtx.lineWidth = 1.35;
+
+    if (compMode === "thirds") {
+      [1 / 3, 2 / 3].forEach((r) => {
+        cCtx.beginPath();
+        cCtx.moveTo(w * r, 0);
+        cCtx.lineTo(w * r, h);
+        cCtx.stroke();
+
+        cCtx.beginPath();
+        cCtx.moveTo(0, h * r);
+        cCtx.lineTo(w, h * r);
+        cCtx.stroke();
+      });
+      cCtx.fillStyle = "#EAE8E3";
+      [1 / 3, 2 / 3].forEach((rx) => {
+        [1 / 3, 2 / 3].forEach((ry) => {
+          cCtx.beginPath();
+          cCtx.arc(w * rx, h * ry, 4, 0, Math.PI * 2);
+          cCtx.fill();
+        });
+      });
+    } else if (compMode === "golden") {
+      [0.382, 0.618].forEach((r) => {
+        cCtx.beginPath();
+        cCtx.moveTo(w * r, 0);
+        cCtx.lineTo(w * r, h);
+        cCtx.stroke();
+
+        cCtx.beginPath();
+        cCtx.moveTo(0, h * r);
+        cCtx.lineTo(w, h * r);
+        cCtx.stroke();
+      });
+    } else if (compMode === "diagonal") {
+      cCtx.beginPath();
+      cCtx.moveTo(0, 0);
+      cCtx.lineTo(w, h);
+      cCtx.moveTo(0, h);
+      cCtx.lineTo(w, 0);
+      cCtx.moveTo(0, h);
+      cCtx.lineTo(w * 0.618, 0);
+      cCtx.moveTo(w, 0);
+      cCtx.lineTo(w * 0.382, h);
+      cCtx.stroke();
+    } else if (compMode === "center") {
+      cCtx.beginPath();
+      cCtx.moveTo(w * 0.5, 0);
+      cCtx.lineTo(w * 0.5, h);
+      cCtx.moveTo(0, h * 0.5);
+      cCtx.lineTo(w, h * 0.5);
+      cCtx.stroke();
+      cCtx.beginPath();
+      cCtx.arc(w * 0.5, h * 0.5, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+      cCtx.stroke();
+    } else if (compMode === "spiral") {
+      cCtx.beginPath();
+      cCtx.moveTo(w * 0.618, 0);
+      cCtx.lineTo(w * 0.618, h);
+      cCtx.moveTo(w * 0.618, h * 0.618);
+      cCtx.lineTo(w, h * 0.618);
+      cCtx.moveTo(w * 0.764, h * 0.618);
+      cCtx.lineTo(w * 0.764, h);
+      cCtx.stroke();
+
+      cCtx.strokeStyle = "#EAE8E3";
+      cCtx.lineWidth = 1.75;
+      cCtx.beginPath();
+      cCtx.arc(w * 0.618, h, w * 0.618, Math.PI, Math.PI * 1.5);
+      cCtx.arc(w * 0.618, h * 0.618, w * 0.382, Math.PI * 1.5, 0);
+      cCtx.arc(w * 0.764, h * 0.618, w * 0.236, 0, Math.PI * 0.5);
+      cCtx.stroke();
+    }
+
+    cCtx.restore();
+  }
+
+  window.addEventListener("resize", drawComposition);
+  drawComposition();
+
+  document.querySelectorAll("#compModes button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#compModes button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      compMode = btn.dataset.mode;
+      document.getElementById("compOverlayName").textContent = `GRID: ${btn.textContent.toUpperCase()}`;
+      drawComposition();
+    });
+  });
+
+  document.getElementById("flipHBtn").addEventListener("click", (e) => {
+    flipH = !flipH;
+    e.target.classList.toggle("active", flipH);
+    document.getElementById("compFlipState").textContent = `FLIP: H=${flipH ? "ON" : "OFF"} · V=${flipV ? "ON" : "OFF"}`;
+    drawComposition();
+  });
+
+  document.getElementById("flipVBtn").addEventListener("click", (e) => {
+    flipV = !flipV;
+    e.target.classList.toggle("active", flipV);
+    document.getElementById("compFlipState").textContent = `FLIP: H=${flipH ? "ON" : "OFF"} · V=${flipV ? "ON" : "OFF"}`;
+    drawComposition();
+  });
+
+  document.getElementById("compHalftoneBtn").addEventListener("click", (e) => {
+    compHalftone = !compHalftone;
+    e.target.classList.toggle("active", compHalftone);
+    drawComposition();
+  });
+
+  document.getElementById("compUpload").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        customImg = img;
+        drawComposition();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  let baseAperture = 16;
+  let baseIso = 400;
+
+  function updateSunny16() {
+    const stdFStops = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
+    const baseIdx = stdFStops.indexOf(baseAperture);
+    const pairs = stdFStops.map((f, i) => {
+      const stopDiff = i - baseIdx;
+      const denom = Math.round(baseIso / Math.pow(2, stopDiff));
+      const shutterStr = denom >= 1 ? `1/${denom}s` : `${Math.round(1 / denom)}s`;
+      return `<span style="display:inline-block; padding:0.35rem 0.65rem; border:1px solid var(--border-subtle); margin:0.25rem;">f/${f} @ <strong style="color:var(--accent-ochre);">${shutterStr}</strong></span>`;
+    });
+
+    document.getElementById("reciprocityResult").innerHTML = `
+      <div style="color:var(--text-ash); margin-bottom:0.5rem;">BASE METER READING: <strong style="color:var(--text-ivory);">f/${baseAperture} at 1/${baseIso}s</strong> (EQUIVALENT RECIPROCITY PAIRS):</div>
+      <div>${pairs.join("")}</div>
+    `;
+  }
+
+  document.querySelectorAll("#sunnyLightBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#sunnyLightBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      baseAperture = Number(btn.dataset.f);
+      updateSunny16();
+    });
+  });
+
+  document.querySelectorAll("#sunnyIsoBtns button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#sunnyIsoBtns button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      baseIso = Number(btn.dataset.iso);
+      updateSunny16();
+    });
+  });
+
+  updateSunny16();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Tassawur — Visual Archive & Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .stamp-frame {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    padding: 1.25rem;
+    position: relative;
+  }
+  .stamp-canvas-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #080808;
+    border: 1px dashed rgba(176, 176, 176, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  #heroHalftoneCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .stamp-caption {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-ash);
+    margin-top: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+  .section-block { padding-top: clamp(3rem, 6vw, 4.5rem); }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) { .works-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .works-grid { grid-template-columns: 1fr; } }
+  .work-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .work-visual {
+    aspect-ratio: 4 / 3;
+    background: #121212;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .work-visual svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-card:hover .work-visual svg { transform: scale(1.03); }
+  .work-meta { padding: 1.25rem; }
+  .work-meta span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ochre);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .work-meta h3 { margin-top: 0.35rem; }
+  .work-meta p { font-size: 0.9rem; color: var(--text-ash); }
+  .directory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 820px) { .directory-grid { grid-template-columns: 1fr; } }
+  .dir-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .dir-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ochre);
+  }
+  .dir-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-ochre);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STUDIO TASSAWUR</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle Menu">MENU [+]</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+<li><a href="wallpapers/index.html" class="">Wallpapers</a></li>
+<li><a href="photowalk/index.html" class="">Photowalk</a></li>
+<li><a href="tools/index.html" class="">Tools</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+  <section class="hero-grid reveal">
+    <div>
+      <span class="eyebrow">STUDIO TASSAWUR // VISUAL ARCHIVE</span>
+      <h1>Imagination rendered in shadow, grain, and light.</h1>
+      <p class="lead">
+        Studio Tassawur is an independent photography and visual design practice exploring quiet architectural geometry, street atmosphere, and tactile print aesthetics.
+      </p>
+      <p class="lead" style="margin-top: 1rem;">
+        Replace this paragraph with your exact current homepage copy from studiotassawur.com. Every section scales cleanly across mobile, tablet, and desktop displays.
+      </p>
+      <div class="hero-actions">
+        <a href="wallpapers/index.html" class="btn btn-primary">Explore Wallpaper Packs</a>
+        <a href="photowalk/index.html" class="btn">Photowalk RSVP</a>
+      </div>
+    </div>
+
+    <div class="stamp-frame">
+      <div class="stamp-canvas-wrap halftone-surface">
+        <canvas id="heroHalftoneCanvas" aria-label="Interactive halftone dot field"></canvas>
+      </div>
+      <div class="stamp-caption">
+        <span>PLATE 01 // HALFTONE STUDY</span>
+        <span>MOVE CURSOR TO SHIFT LIGHT</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 // ARCHIVE</span>
+        <h2>Selected Studies</h2>
+      </div>
+      <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">35MM &amp; DIGITAL</span>
+    </div>
+
+    <div class="works-grid">
+      <article class="card work-card">
+        <div class="work-visual halftone-surface">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#0D0D0D"/>
+            <circle cx="290" cy="85" r="46" fill="#700606" opacity="0.85"/>
+            <polygon points="0,300 165,110 310,300" fill="#1A1A1A"/>
+            <polygon points="140,300 280,145 400,300" fill="#242424"/>
+            <line x1="0" y1="235" x2="400" y2="235" stroke="#A9791B" stroke-width="1" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <span>SERIES I</span>
+          <h3>Nocturnal Geometry</h3>
+          <p>Concrete brutalism and sodium-vapor reflections captured after midnight.</p>
+        </div>
+      </article>
+
+      <article class="card work-card">
+        <div class="work-visual halftone-surface">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#0F0F0F"/>
+            <rect x="60" y="45" width="110" height="210" fill="#1C1C1C"/>
+            <rect x="195" y="85" width="145" height="170" fill="#A9791B" opacity="0.22"/>
+            <circle cx="267" cy="135" r="28" fill="#EAE8E3" opacity="0.75"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <span>SERIES II</span>
+          <h3>Quiet Transit</h3>
+          <p>Fleeting silhouettes framed through rain-streaked glass and station platforms.</p>
+        </div>
+      </article>
+
+      <article class="card work-card">
+        <div class="work-visual halftone-surface">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#0B0B0B"/>
+            <path d="M0,190 Q120,120 240,185 T400,160 L400,300 L0,300 Z" fill="#1E1E1E"/>
+            <circle cx="115" cy="95" r="34" fill="#A9791B" opacity="0.7"/>
+            <rect x="40" y="215" width="320" height="1" fill="#B0B0B0" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <span>SERIES III</span>
+          <h3>Atmospheric Horizon</h3>
+          <p>Minimalist coastal fog and low-tide tonal studies printed in silver and ash.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block reveal">
+    <span class="eyebrow">02 // DIRECTORY</span>
+    <h2>Studio Pages</h2>
+    <div class="directory-grid">
+      <a href="wallpapers/index.html" class="card dir-card">
+        <div>
+          <h3>Wallpaper Packs</h3>
+          <p style="font-size: 0.92rem; color: var(--text-ash); margin-top: 0.4rem;">
+            Curated 4K desktop and mobile sets delivered straight to your inbox via Gumroad.
+          </p>
+        </div>
+        <span class="dir-arrow">OPEN WALLPAPERS →</span>
+      </a>
+
+      <a href="photowalk/index.html" class="card dir-card">
+        <div>
+          <h3>Photowalk RSVP</h3>
+          <p style="font-size: 0.92rem; color: var(--text-ash); margin-top: 0.4rem;">
+            Register for upcoming community street photography walks and field sessions.
+          </p>
+        </div>
+        <span class="dir-arrow">OPEN RSVP FORM →</span>
+      </a>
+
+      <a href="tools/index.html" class="card dir-card">
+        <div>
+          <h3>Photography Tools</h3>
+          <p style="font-size: 0.92rem; color: var(--text-ash); margin-top: 0.4rem;">
+            Interactive Camera Exposure Simulator, Composition Overlay Lab, and Field Exposure Guide.
+          </p>
+        </div>
+        <span class="dir-arrow">LAUNCH TOOLS →</span>
+      </a>
+    </div>
+  </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 STUDIO TASSAWUR</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="wallpapers/index.html">Wallpapers</a>
+        <a href="photowalk/index.html">Photowalk RSVP</a>
+        <a href="tools/index.html">Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script>
+(() => {
+  const canvas = document.getElementById("heroHalftoneCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let width = 0, height = 0;
+  let pointer = { x: 0.5, y: 0.42 };
+  let target = { x: 0.5, y: 0.42 };
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  canvas.addEventListener("pointermove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    target.x = (e.clientX - rect.left) / rect.width;
+    target.y = (e.clientY - rect.top) / rect.height;
+  });
+
+  function draw() {
+    pointer.x += (target.x - pointer.x) * 0.08;
+    pointer.y += (target.y - pointer.y) * 0.08;
+
+    ctx.fillStyle = "#080808";
+    ctx.fillRect(0, 0, width, height);
+
+    const spacing = 12;
+    const maxR = 4.6;
+    const lx = pointer.x * width;
+    const ly = pointer.y * height;
+
+    for (let y = spacing; y < height - spacing * 0.5; y += spacing) {
+      for (let x = spacing; x < width - spacing * 0.5; x += spacing) {
+        const dx = x - lx;
+        const dy = y - ly;
+        const dist = Math.hypot(dx, dy);
+        const falloff = Math.max(0, 1 - dist / (Math.max(width, height) * 0.62));
+        const ridge = Math.sin((x * 0.015) + (y * 0.02)) * 0.18;
+        const intensity = Math.min(1, Math.max(0.08, falloff * 0.92 + ridge));
+        const r = intensity * maxR;
+
+        if (falloff > 0.65) {
+          ctx.fillStyle = "#A9791B";
+        } else if (falloff > 0.38) {
+          ctx.fillStyle = "#EAE8E3";
+        } else {
+          ctx.fillStyle = "#5A5A5A";
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

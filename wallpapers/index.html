@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallpaper Packs — Studio Tassawur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+  .packs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 960px) { .packs-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .packs-grid { grid-template-columns: 1fr; } }
+  .pack-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pack-preview {
+    aspect-ratio: 16 / 10;
+    background: #121212;
+    border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .pack-preview img,
+  .pack-preview svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .pack-card:hover .pack-preview img,
+  .pack-card:hover .pack-preview svg { transform: scale(1.03); }
+  .pack-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(10, 10, 10, 0.88);
+    border: 1px solid var(--border-strong);
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-ivory);
+    letter-spacing: 0.08em;
+  }
+  .pack-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+  }
+  .pack-series {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ochre);
+    letter-spacing: 0.14em;
+  }
+  .pack-specs {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .pack-actions {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+  .pack-actions .btn {
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.72rem;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    max-width: 760px;
+    width: 100%;
+    padding: 1.5rem;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+  .aspect-tabs {
+    display: inline-flex;
+    border: 1px solid var(--border-subtle);
+  }
+  .aspect-tabs button {
+    background: transparent;
+    border: none;
+    color: var(--text-ash);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+  }
+  .aspect-tabs button.active {
+    background: var(--accent-crimson);
+    color: var(--text-ivory);
+  }
+  .modal-stage {
+    background: #080808;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    min-height: 300px;
+  }
+  .preview-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 380px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+  }
+  .preview-frame.mobile {
+    width: 210px;
+    aspect-ratio: 9 / 19.5;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STUDIO TASSAWUR</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle Menu">MENU [+]</button>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="">Home</a></li>
+<li><a href="../wallpapers/index.html" class="active">Wallpapers</a></li>
+<li><a href="../photowalk/index.html" class="">Photowalk</a></li>
+<li><a href="../tools/index.html" class="">Tools</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+  <section class="reveal">
+    <span class="eyebrow">DIGITAL EDITIONS // GUMROAD DELIVERY</span>
+    <h1>Wallpaper Packs</h1>
+    <p class="lead">
+      High-resolution desktop and mobile wallpaper collections graded from Studio Tassawur field negatives and digital studies. Delivered directly to your inbox with permanent library access.
+    </p>
+
+    <div class="config-note" style="margin-top: 1.5rem;">
+      GUMROAD PLACEHOLDER: Update <code>STUDIO_CONFIG.wallpaperPacks</code> in <code>assets/site.js</code> when you are ready to connect your live Gumroad product links and preview covers.
+    </div>
+
+    <div id="packsGrid" class="packs-grid"></div>
+
+    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <h3>Already claimed a pack?</h3>
+        <p style="font-size: 0.9rem; color: var(--text-ash);">Access your past downloads and receipts anytime through your Gumroad buyer library.</p>
+      </div>
+      <a id="libraryLink" href="https://app.gumroad.com/library" target="_blank" rel="noopener" class="btn">Open Buyer Library ↗</a>
+    </div>
+  </section>
+</div>
+
+<div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Wallpaper Preview">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <span id="modalSeries" class="pack-series"></span>
+        <h3 id="modalTitle" style="margin: 0.2rem 0 0;"></h3>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="aspect-tabs">
+          <button type="button" class="active" data-ratio="desktop">16:9 DESKTOP</button>
+          <button type="button" data-ratio="mobile">9:19.5 MOBILE</button>
+        </div>
+        <button type="button" id="closeModal" class="btn" style="padding: 0.4rem 0.75rem;">×</button>
+      </div>
+    </div>
+    <div class="modal-stage">
+      <div id="modalFrame" class="preview-frame halftone-surface"></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.15rem;">
+      <span id="modalSpecs" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-ash);"></span>
+      <a id="modalGumroadBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Get Pack on Gumroad ↗</a>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 STUDIO TASSAWUR</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../wallpapers/index.html">Wallpapers</a>
+        <a href="../photowalk/index.html">Photowalk RSVP</a>
+        <a href="../tools/index.html">Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("packsGrid");
+  const libLink = document.getElementById("libraryLink");
+  if (libLink && STUDIO_CONFIG.gumroadLibraryUrl) {
+    libLink.href = STUDIO_CONFIG.gumroadLibraryUrl;
+  }
+
+  function makeProceduralArt(pack, idx) {
+    const [c1, c2, c3] = pack.palette;
+    if (idx === 0) {
+      return `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="400" fill="${c1}"/>
+        <circle cx="470" cy="120" r="68" fill="${c2}" opacity="0.9"/>
+        <polygon points="0,400 240,140 460,400" fill="#171717"/>
+        <polygon points="220,400 440,190 640,400" fill="#222222"/>
+      </svg>`;
+    } else if (idx === 1) {
+      return `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="400" fill="${c1}"/>
+        <rect x="90" y="60" width="180" height="280" fill="#181818"/>
+        <circle cx="420" cy="180" r="95" fill="${c2}" opacity="0.45"/>
+        <line x1="60" y1="310" x2="580" y2="310" stroke="${c3}" stroke-width="1.5" opacity="0.5"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="640" height="400" fill="${c1}"/>
+      <path d="M0,250 Q190,150 380,240 T640,210 L640,400 L0,400 Z" fill="#1C1C1C"/>
+      <circle cx="190" cy="125" r="44" fill="${c3}" opacity="0.72"/>
+    </svg>`;
+  }
+
+  STUDIO_CONFIG.wallpaperPacks.forEach((pack, idx) => {
+    const visualHtml = pack.previewImage
+      ? `<img src="${pack.previewImage}" alt="${pack.title}" loading="lazy" />`
+      : makeProceduralArt(pack, idx);
+
+    const card = document.createElement("article");
+    card.className = "card pack-card";
+    card.innerHTML = `
+      <div class="pack-preview halftone-surface" data-idx="${idx}">
+        ${visualHtml}
+        <span class="pack-badge">${pack.price}</span>
+      </div>
+      <div class="pack-body">
+        <span class="pack-series">${pack.series}</span>
+        <h3>${pack.title}</h3>
+        <p style="font-size: 0.9rem; color: var(--text-ash);">${pack.description}</p>
+        <div class="pack-specs">${pack.specs}</div>
+        <div class="pack-actions">
+          <button type="button" class="btn inspect-btn" data-idx="${idx}">Preview</button>
+          <a href="${pack.gumroadUrl}" target="_blank" rel="noopener" class="btn btn-primary">Gumroad ↗</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const modal = document.getElementById("previewModal");
+  const modalFrame = document.getElementById("modalFrame");
+  const modalSeries = document.getElementById("modalSeries");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSpecs = document.getElementById("modalSpecs");
+  const modalGumroadBtn = document.getElementById("modalGumroadBtn");
+
+  function openPack(idx) {
+    const pack = STUDIO_CONFIG.wallpaperPacks[idx];
+    modalSeries.textContent = pack.series;
+    modalTitle.textContent = pack.title;
+    modalSpecs.textContent = `${pack.price} · ${pack.specs}`;
+    modalGumroadBtn.href = pack.gumroadUrl;
+    modalFrame.innerHTML = pack.previewImage
+      ? `<img src="${pack.previewImage}" alt="${pack.title}" style="width:100%;height:100%;object-fit:cover;" />`
+      : makeProceduralArt(pack, idx);
+    modalFrame.classList.remove("mobile");
+    document.querySelectorAll(".aspect-tabs button").forEach((b) => b.classList.remove("active"));
+    document.querySelector('.aspect-tabs button[data-ratio="desktop"]').classList.add("active");
+    modal.classList.add("open");
+  }
+
+  grid.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-idx]");
+    if (trigger) openPack(Number(trigger.dataset.idx));
+  });
+
+  document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  document.querySelectorAll(".aspect-tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".aspect-tabs button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      modalFrame.classList.toggle("mobile", btn.dataset.ratio === "mobile");
+    });
+  });
+});
+</script>
+</body>
+</html>

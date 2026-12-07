@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photowalk RSVP — Studio Tassawur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+  .rsvp-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 900px) { .rsvp-layout { grid-template-columns: 1fr; } }
+  .detail-list {
+    list-style: none;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .detail-list li {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.85rem;
+  }
+  .detail-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ochre);
+    letter-spacing: 0.14em;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .form-embed-wrap {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    padding: 1rem;
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+  }
+  .form-embed-wrap iframe {
+    width: 100%;
+    height: 680px;
+    border: none;
+    background: #141414;
+  }
+  .form-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--border-strong);
+    gap: 1rem;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>STUDIO TASSAWUR</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle Menu">MENU [+]</button>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="">Home</a></li>
+<li><a href="../wallpapers/index.html" class="">Wallpapers</a></li>
+<li><a href="../photowalk/index.html" class="active">Photowalk</a></li>
+<li><a href="../tools/index.html" class="">Tools</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+  <section class="reveal">
+    <span class="eyebrow">FIELD SESSIONS // COMMUNITY WALK</span>
+    <h1>Photowalk RSVP</h1>
+    <p class="lead">
+      A slow-paced visual walk focused on light, shadow, and architectural framing. Open to film, digital, and mobile photographers of all experience levels.
+    </p>
+
+    <div class="rsvp-layout">
+      <div class="card">
+        <span class="eyebrow">SESSION BRIEF</span>
+        <h2>Walk Details</h2>
+        <ul class="detail-list">
+          <li>
+            <span class="detail-label">FORMAT</span>
+            <span>2-hour guided street &amp; architectural walk + optional print &amp; negative discussion afterwards.</span>
+          </li>
+          <li>
+            <span class="detail-label">GEAR</span>
+            <span>Any camera body, compact point-and-shoot, or smartphone. One prime lens recommended.</span>
+          </li>
+          <li>
+            <span class="detail-label">CAPACITY</span>
+            <span>Limited spots to keep the group quiet and unhurried. Route coordinates are emailed after RSVP.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-embed-wrap" id="formContainer"></div>
+    </div>
+  </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 STUDIO TASSAWUR</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../wallpapers/index.html">Wallpapers</a>
+        <a href="../photowalk/index.html">Photowalk RSVP</a>
+        <a href="../tools/index.html">Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("formContainer");
+  const url = STUDIO_CONFIG.photowalkGoogleFormEmbedUrl;
+
+  if (url && !url.includes("YOUR_FORM_ID")) {
+    container.innerHTML = `<iframe src="${url}" title="Studio Tassawur Photowalk RSVP Form" loading="lazy">Loading…</iframe>`;
+  } else {
+    container.innerHTML = `
+      <div class="form-placeholder">
+        <span class="eyebrow" style="margin:0;">GOOGLE FORM EMBED SLOT</span>
+        <h3>Connect Your Photowalk Google Form</h3>
+        <p style="font-size: 0.9rem; color: var(--text-ash); max-width: 44ch;">
+          Open <code>assets/site.js</code> and paste your Google Form embed link (<code>.../viewform?embedded=true</code>) into <code>STUDIO_CONFIG.photowalkGoogleFormEmbedUrl</code>. The live form will render right inside this frame.
+        </p>
+      </div>
+    `;
+  }
+});
+</script>
+</body>
+</html>
